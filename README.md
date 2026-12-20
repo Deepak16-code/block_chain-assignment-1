@@ -2,7 +2,7 @@
 
 A menu-driven Python console application that implements a **Voting Management System** backed by a **Proof-of-Work SHA-256 blockchain**.
 
-> **Zero external dependencies:** Runs with Python 3.9+ standard library only.
+
 
 ## Features
 
@@ -46,12 +46,4 @@ python -m unittest test_voting_blockchain.py -v
 5. Choose `5` to validate the full chain integrity.
 6. Choose `6` to exit.
 
-## GitHub Repository
 
-- **Repo URL:** https://github.com/Deepak16-code/block_chain-assignment-1
-
-```bash
-git clone https://github.com/Deepak16-code/block_chain-assignment-1.git
-cd block_chain-assignment-1
-python voting_blockchain.py
-```
