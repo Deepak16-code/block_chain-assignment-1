@@ -1,16 +1,3 @@
-"""
-Blockchain Assignment 1: Voting Management System on a Simple Blockchain
-
-A menu-driven console application demonstrating:
-- Voter and Candidate registration with duplicate-ID prevention
-- Single-vote enforcement (no double-voting)
-- SHA-256 Proof-of-Work blockchain storing immutable vote transactions
-- Full chain printing (blocks, transactions, nonces, previous & current hashes)
-- Chain integrity validation (hash verification, link verification, double-vote audit)
-
-Zero external dependencies — uses Python standard library only.
-"""
-
 from __future__ import annotations
 
 import hashlib
@@ -21,18 +8,18 @@ from typing import Dict, List, Tuple
 
 
 def _now_iso() -> str:
-    """Return current UTC timestamp in ISO-8601 format."""
+
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _normalize_id(raw_id: str) -> str:
-    """Normalize IDs consistently to prevent case/whitespace duplicates."""
+
     return raw_id.strip().upper()
 
 
 @dataclass
 class Voter:
-    """Represents a registered voter."""
+
 
     voter_id: str
     name: str
@@ -41,7 +28,7 @@ class Voter:
 
 @dataclass
 class Candidate:
-    """Represents a registered election candidate."""
+
 
     candidate_id: str
     name: str
@@ -49,7 +36,7 @@ class Candidate:
 
 @dataclass
 class Block:
-    """Represents a single block in the voting blockchain."""
+
 
     index: int
     timestamp: str
@@ -62,7 +49,7 @@ class Block:
         self.hash = self.compute_hash()
 
     def compute_hash(self) -> str:
-        """Compute SHA-256 hash of the block contents."""
+
         payload = {
             "index": self.index,
             "timestamp": self.timestamp,
@@ -74,7 +61,7 @@ class Block:
         return hashlib.sha256(canonical).hexdigest()
 
     def mine(self, difficulty: int) -> None:
-        """Find a nonce such that the block hash starts with `difficulty` zeros."""
+
         target = "0" * difficulty
         while not self.hash.startswith(target):
             self.nonce += 1
@@ -82,7 +69,7 @@ class Block:
 
 
 class VotingBlockchain:
-    """Simple Proof-of-Work blockchain managing voters, candidates, and votes."""
+
 
     def __init__(self, difficulty: int = 2) -> None:
         if difficulty < 1:
@@ -109,7 +96,7 @@ class VotingBlockchain:
         self.chain.append(genesis)
 
     def add_candidate(self, candidate_id: str, name: str) -> Tuple[bool, str]:
-        """Register a new candidate. Rejects empty fields and duplicate IDs."""
+
         cid = _normalize_id(candidate_id)
         clean_name = name.strip()
 
@@ -124,7 +111,7 @@ class VotingBlockchain:
         return True, f"Candidate added: [{cid}] {clean_name}"
 
     def add_voter(self, voter_id: str, name: str) -> Tuple[bool, str]:
-        """Register a new voter. Rejects empty fields and duplicate IDs."""
+
         vid = _normalize_id(voter_id)
         clean_name = name.strip()
 
@@ -139,7 +126,7 @@ class VotingBlockchain:
         return True, f"Voter added: [{vid}] {clean_name}"
 
     def cast_vote(self, voter_id: str, candidate_id: str) -> Tuple[bool, str, Block | None]:
-        """Record a vote in a newly mined block after validating eligibility."""
+
         vid = _normalize_id(voter_id)
         cid = _normalize_id(candidate_id)
 
@@ -180,14 +167,8 @@ class VotingBlockchain:
         )
 
     def validate_chain(self) -> Tuple[bool, List[str]]:
-        """
-        Validate the entire blockchain:
-        1. Genesis block has index 0 and previous_hash of 64 zeros.
-        2. Every block's stored hash matches its recomputed SHA-256 hash.
-        3. Every block's previous_hash matches the preceding block's hash.
-        4. Every block meets the Proof-of-Work difficulty requirement.
-        5. No voter_id appears in more than one VOTE transaction.
-        """
+
+
         issues: List[str] = []
         target = "0" * self.difficulty
         seen_voters: set[str] = set()
@@ -232,7 +213,7 @@ class VotingBlockchain:
         return len(issues) == 0, issues
 
     def get_tally(self) -> Dict[str, Tuple[str, int]]:
-        """Compute current vote counts directly from the blockchain."""
+
         counts: Dict[str, int] = {cid: 0 for cid in self.candidates}
         for block in self.chain:
             for tx in block.transactions:
@@ -248,7 +229,7 @@ class VotingBlockchain:
         }
 
     def format_blockchain(self) -> str:
-        """Return a readable printout of all blocks, transactions, and live tally."""
+
         lines: List[str] = []
         lines.append("\n" + "=" * 72)
         lines.append(f"  BLOCKCHAIN CONTENTS ({len(self.chain)} block(s), difficulty={self.difficulty})")
@@ -276,7 +257,7 @@ class VotingBlockchain:
 
 
 def display_menu() -> None:
-    """Display the main interactive menu."""
+
     print("\n" + "=" * 48)
     print("   BLOCKCHAIN VOTING MANAGEMENT SYSTEM")
     print("=" * 48)
@@ -290,7 +271,7 @@ def display_menu() -> None:
 
 
 def main() -> None:
-    """Run the menu-driven console loop."""
+
     system = VotingBlockchain(difficulty=2)
     print("\nWelcome to the Simple Blockchain Voting Management System!")
     print(f"Genesis Block created: {system.chain[0].hash[:20]}...")
