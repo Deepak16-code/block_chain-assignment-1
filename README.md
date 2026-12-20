@@ -47,13 +47,12 @@ python -m unittest test_voting_blockchain.py -v
 5. Choose `5` to validate the full chain integrity.
 6. Choose `6` to exit.
 
-## GitHub Upload Instructions
+## GitHub Repository
+
+- **Repo URL:** https://github.com/Deepak16-code/block_chain-assignment-1
 
 ```bash
-git init
-git add .
-git commit -m "Add Blockchain Voting Management System assignment"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo-name>.git
-git push -u origin main
+git clone https://github.com/Deepak16-code/block_chain-assignment-1.git
+cd block_chain-assignment-1
+python voting_blockchain.py
 ```
