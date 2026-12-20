@@ -21,7 +21,6 @@ A menu-driven Python console application that implements a **Voting Management S
 .
 ├── voting_blockchain.py         # Main menu-driven console app
 ├── test_voting_blockchain.py    # Automated unittest suite
-├── Blockchain assignment 1.docx.pdf
 ├── .gitignore
 └── README.md
 ```
