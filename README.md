@@ -21,6 +21,7 @@ A menu-driven Python console application that implements a **Voting Management S
 .
 ├── voting_blockchain.py         # Main menu-driven console app
 ├── test_voting_blockchain.py    # Automated unittest suite
+├── screenshots/                 # Terminal output screenshots
 ├── .gitignore
 └── README.md
 ```
@@ -45,5 +46,28 @@ python -m unittest test_voting_blockchain.py -v
 4. Choose `4` to print every block (index, timestamp, previous hash, nonce, block hash, transactions) plus the live vote tally.
 5. Choose `5` to validate the full chain integrity.
 6. Choose `6` to exit.
+
+## Output Screenshots
+
+### 1. Add Candidate (Genesis Block Initialized)
+![Add Candidate](screenshots/01_add_candidate.png)
+
+### 2. Duplicate Candidate Validation & Add Candidate
+![Duplicate Candidate Blocked](screenshots/02_duplicate_candidate_blocked.png)
+
+### 3. Add Voters
+![Add Voters](screenshots/03_add_voters.png)
+
+### 4. Cast Vote — Unregistered Voter Validation
+![Unregistered Voter Error](screenshots/04_cast_vote_error_check.png)
+
+### 5. Cast Vote — Recorded in Mined Block
+![Cast Vote Recorded](screenshots/05_cast_vote_recorded.png)
+
+### 6. Print Blockchain & Live Vote Tally
+![Print Blockchain and Tally](screenshots/06_print_blockchain_and_tally.png)
+
+### 7. Validate Blockchain Integrity
+![Validate Chain](screenshots/07_validate_chain.png)
 
 
